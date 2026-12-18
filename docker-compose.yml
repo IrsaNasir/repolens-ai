@@ -1,0 +1,23 @@
+# For a Hostinger VPS: put JWT_SECRET (and optional keys) in .env.local, then: docker compose up -d --build
+services:
+  app:
+    build: .
+    env_file: .env.local
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/repolens-submission
+    ports: ["3000:3000"]
+    depends_on: [mongo]
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    restart: unless-stopped
+  n8n:
+    image: n8nio/n8n
+    ports: ["127.0.0.1:5678:5678"]
+    volumes: [n8n-data:/home/node/.n8n]
+    restart: unless-stopped
+volumes:
+  mongo-data:
+  n8n-data:

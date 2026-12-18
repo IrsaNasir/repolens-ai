@@ -1,0 +1,37 @@
+{
+  "name": "repolens-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.2",
+    "jose": "6.1.0",
+    "jspdf": "4.2.1",
+    "lucide-react": "0.468.0",
+    "mongodb": "7.10.1",
+    "next": "15.5.31",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "2.4.6",
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.8",
+    "@types/react-dom": "19.1.7",
+    "eslint": "9.29.0",
+    "eslint-config-next": "15.5.31",
+    "typescript": "5.8.3"
+  },
+  "overrides": {
+    "sharp": "^0.35.6",
+    "postcss": "^8.5.23"
+  }
+}

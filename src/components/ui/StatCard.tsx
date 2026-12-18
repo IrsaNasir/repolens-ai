@@ -1,0 +1,1 @@
+export function StatCard({label,value,note}:{label:string;value:string|number;note:string}){return <div className="card"><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-note">{note}</div></div>}

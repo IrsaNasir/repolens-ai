@@ -1,0 +1,12 @@
+{
+  "name": "RepoLens - new submission",
+  "nodes": [
+    { "id": "hook", "name": "Submission webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0], "webhookId": "repolens-submission",
+      "parameters": { "httpMethod": "POST", "path": "repolens-submission", "options": {} } },
+    { "id": "msg", "name": "Build message", "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [260, 0],
+      "parameters": { "assignments": { "assignments": [ { "id": "a1", "name": "message", "type": "string",
+        "value": "={{ $json.body.userName }} submitted {{ $json.body.repoUrl }} to {{ $json.body.project }}. Score {{ $json.body.score }}/100, criteria {{ $json.body.passed }}/{{ $json.body.total }}." } ] }, "options": {} } }
+  ],
+  "connections": { "Submission webhook": { "main": [ [ { "node": "Build message", "type": "main", "index": 0 } ] ] } },
+  "settings": {}
+}
